@@ -118,6 +118,8 @@ module.exports.createValidator = function generateJoiMiddlewareInstance(cfg) {
           return resJson(value)
         } else if (opts.passError || cfg.passError) {
           ret.type = type
+          // restore res.json to original value
+          res.json = resJson
           next(ret)
         } else {
           res
